@@ -185,7 +185,7 @@ You can obtain suitable datasets from public sources such as Kaggle. Check the d
 
 **Gaurav Anil Attarde**
 
-GitHub: https://github.com/YOUR-USERNAME
+GitHub: https://github.com/Gaurav7103
 
 ## Disclaimer
 
