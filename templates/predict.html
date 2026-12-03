@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Prediction Result</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: url("{{ url_for('static', filename='image/predict(1).jpg') }}") no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+    }
+
+    .overlay {
+      background: rgba(0, 0, 0, 0.6);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      max-width: 700px;
+      width: 90%;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, .3);
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      color: #ffeb3b;
+    }
+
+    .result-type {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 8px 15px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+
+    textarea {
+      width: 90%;
+      height: 150px;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      margin-top: 10px;
+      font-size: 14px;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+
+    .fake {
+      color: #ff6b6b;
+      font-weight: bold;
+      font-size: 24px;
+    }
+
+    .real {
+      color: #4cd137;
+      font-weight: bold;
+      font-size: 24px;
+    }
+
+    .confidence {
+      font-size: 18px;
+      margin: 15px 0;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin-top: 15px;
+      font-size: 16px;
+      background: #ff5722;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #e64a19;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="overlay">
+    <div class="container">
+      <h1>Analysis Result</h1>
+
+      <div class="result-type">
+        {% if result_type == 'text' %}
+        📝 Text Analysis
+        {% else %}
+        🔗 URL Analysis
+        {% endif %}
+      </div>
+
+      <p><strong>Input:</strong></p>
+      <textarea readonly>{{ news }}</textarea>
+
+      <div class="confidence">
+        <strong>Prediction:</strong>
+        <span class="{{ 'fake' if result.lower() == 'fake' else 'real' }}">
+          {{ result|upper }}
+        </span>
+      </div>
+
+      {% if confidence %}
+      <div class="confidence">
+        <strong>Confidence:</strong> {{ confidence }}
+      </div>
+      {% endif %}
+
+      <a href="/"><button>Check Another</button></a>
+    </div>
+  </div>
+</body>
+
+</html>

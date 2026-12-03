@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Fake News Detection flask</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: url("{{ url_for('static', filename='image/login(1).jpg') }}");
+      background-size: cover;
+      color: #fff;
+    }
+
+    .overlay {
+      background: rgba(0, 0, 0, 0.6);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      max-width: 700px;
+      width: 90%;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, .3);
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      color: #ffeb3b;
+    }
+
+    h2 {
+      margin-top: 30px;
+      color: #03a9f4;
+    }
+
+    textarea,
+    input[type="text"] {
+      width: 90%;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      margin-top: 10px;
+      font-size: 15px;
+    }
+
+    textarea {
+      height: 100px;
+      resize: vertical;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin-top: 15px;
+      font-size: 16px;
+      background: #ff5722;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #e64a19;
+    }
+
+    .error {
+      background: rgba(255, 0, 0, 0.3);
+      color: #ffeb3b;
+      padding: 10px;
+      border-radius: 5px;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="overlay">
+    <div class="container">
+      <h1> Fake News Detection</h1>
+
+      {% if error %}
+      <div class="error">{{ error }}</div>
+      {% endif %}
+
+      <!-- Form for Text Input -->
+      <div>
+        <h2>Check News Text</h2>
+        <form method="POST" action="/predict">
+          <textarea name="news" placeholder="Enter news text here..."></textarea><br>
+          <button type="submit">Predict News</button>
+        </form>
+      </div>
+
+      <!-- Form for URL Input -->
+      <div>
+        <h2>Check News URL</h2>
+        <form method="POST" action="/predict">
+          <input type="text" name="url" placeholder="Paste news link here..." /><br>
+          <button type="submit">Verify News</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>
